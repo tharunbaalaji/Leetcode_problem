@@ -27,6 +27,7 @@ class Solution {
         ListNode l3=new ListNode(0);
         ListNode head=l3;
         int carry=0;
+        Stack<Integer>s3=new Stack<>();
         while(!s1.isEmpty()||!s2.isEmpty()||carry!=0)
         {
             int val1=(s1.isEmpty())?0:s1.pop();
@@ -34,21 +35,18 @@ class Solution {
             int sum=val1+val2+carry;
             carry=sum/10;
             int digit=sum%10;
-            l3.next=new ListNode(digit);
-            l3=l3.next;
+           s3.push(digit);
 
         }
-        ListNode curr=head.next;
-        ListNode prev=null;
-        ListNode next=null;
-        while(curr!=null)
+        ListNode t=head;
+        
+        while(!s3.isEmpty())
         {
-            next=curr.next;
-            curr.next=prev;
-            prev=curr;
-            curr=next;
+            t.next=new ListNode(s3.pop());
+            t=t.next;
         }
-        return prev;
+        return head.next;
+        
         
     }
 }
