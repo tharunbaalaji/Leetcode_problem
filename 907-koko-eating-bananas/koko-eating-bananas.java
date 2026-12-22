@@ -13,7 +13,7 @@ class Solution {
             long sum=0;
             for(int n:piles)
             {
-               sum+=(n+(mid-1L))/mid;
+               sum+=(n+(mid-1))/mid;
             }
             if(sum<=h)
             {
